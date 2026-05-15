@@ -42,8 +42,11 @@ const api = {
         });
 
         if (response.status === 401 || response.status === 403) {
-            this.logout();
-            throw new Error('Unauthorized');
+            if (!endpoint.includes('/auth/login')) {
+                this.logout();
+            }
+            const data = await response.json();
+            throw new Error(data.error || 'Unauthorized');
         }
 
         const data = await response.json();

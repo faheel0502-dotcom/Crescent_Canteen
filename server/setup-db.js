@@ -9,6 +9,10 @@ async function setup() {
         user: process.env.DB_USER || 'root',
         password: process.env.DB_PASSWORD || '',
         port: process.env.DB_PORT || 3306,
+        ssl: process.env.DB_HOST && process.env.DB_HOST.includes('tidbcloud.com') ? {
+            minVersion: 'TLSv1.2',
+            rejectUnauthorized: true
+        } : undefined,
         multipleStatements: true
     });
 
